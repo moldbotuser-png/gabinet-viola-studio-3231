@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabinet Viola Studio - Kosmetyczka Gdańsk</title>
+    <meta name="description" content="Profesjonalne usługi kosmetyczne w Gdańsku. Gabinet Viola Studio oferuje szeroki zakres zabiegów pielęgnacyjnych i upiększających.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#fef3c7',
+                        terracotta: '#c2410c',
+                        olive: '#4d7c0f',
+                        brown: '#78350f',
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'nunito': ['Nunito', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fef3c7;
+            color: #78350f;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #c2410c;
+        }
+
+        .blob-border {
+            border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .fade-in.active {
+            opacity: 1;
+        }
+
+        #mobile-bottom-bar {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            #mobile-bottom-bar {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background-color: #fef3c7;
+                padding: 0.5rem;
+                justify-content: space-around;
+                align-items: center;
+                border-top: 1px solid #ddd;
+                z-index: 100;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-cream shadow-md py-4">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <a href="#" class="text-2xl font-playfair text-terracotta">Gabinet Viola Studio</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#onas" class="hover:text-olive">O nas</a>
+                <a href="#uslugi" class="hover:text-olive">Usługi</a>
+                <a href="#opinie" class="hover:text-olive">Opinie</a>
+                <a href="#cennik" class="hover:text-olive">Cennik</a>
+                <a href="#kontakt" class="hover:text-olive">Kontakt</a>
+            </div>
+            <button class="hidden md:block bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors">Umów się na wizytę</button>
+
+             <!-- Hamburger menu (for mobile) -->
+             <div class="md:hidden">
+                <button id="menu-toggle" class="text-terracotta hover:text-brown focus:outline-none">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </div>
+
+         <!-- Mobile Menu (Hidden by default) -->
+         <div id="mobile-menu" class="hidden md:hidden bg-cream py-2 px-4">
+            <a href="#onas" class="block py-2 hover:text-olive">O nas</a>
+            <a href="#uslugi" class="block py-2 hover:text-olive">Usługi</a>
+            <a href="#opinie" class="block py-2 hover:text-olive">Opinie</a>
+            <a href="#cennik" class="block py-2 hover:text-olive">Cennik</a>
+            <a href="#kontakt" class="block py-2 hover:text-olive">Kontakt</a>
+            <button class="block bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-2">Umów się na wizytę</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center py-16">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1588421357569-9c5c5a211e34?w=800&q=80" alt="Kobieta w salonie kosmetycznym" class="w-full h-full object-cover object-center opacity-70">
+            <div class="absolute inset-0 bg-cream opacity-30"></div>
+        </div>
+        <div class="container mx-auto px-4 relative text-center">
+            <h1 class="text-5xl md:text-6xl font-playfair text-terracotta mb-4">Gabinet Viola Studio</h1>
+            <p class="text-xl md:text-2xl mb-8">Profesjonalne usługi kosmetyczne dla Twojego piękna.</p>
+            <div class="space-x-4">
+                <button class="bg-terracotta text-cream py-3 px-8 rounded-full hover:bg-brown transition-colors">Umów się na wizytę</button>
+                <button class="bg-transparent border border-terracotta text-terracotta py-3 px-8 rounded-full hover:bg-terracotta hover:text-cream transition-colors">Zobacz nasze usługi</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section id="trust" class="bg-olive py-6">
+        <div class="container mx-auto px-4 flex items-center justify-around text-cream">
+            <p><i class="fas fa-check-circle mr-2"></i> Ponad 10 lat doświadczenia</p>
+            <p><i class="fas fa-users mr-2"></i> Zaufało nam ponad 500 klientów</p>
+            <p><i class="fas fa-star mr-2"></i> Ocena 4.8 na Google</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="uslugi" class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-playfair text-center text-terracotta mb-8">Nasze Usługi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <i class="fas fa-spa fa-3x text-olive mb-4"></i>
+                    <h3 class="text-xl font-playfair text-terracotta mb-2">Zabiegi na twarz</h3>
+                    <p class="text-gray-700">Oczyszczanie, nawilżanie, anti-aging. Dobierzemy zabieg idealny dla Twojej skóry.</p>
+                    <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-4">Dowiedz się więcej</button>
+                </div>
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <i class="fas fa-hand-scissors fa-3x text-olive mb-4"></i>
+                    <h3 class="text-xl font-playfair text-terracotta mb-2">Manicure i pedicure</h3>
+                    <p class="text-gray-700">Klasyczny, hybrydowy, pielęgnacyjny. Zadbamy o piękno Twoich dłoni i stóp.</p>
+                    <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-4">Dowiedz się więcej</button>
+                </div>
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <i class="fas fa-spray-can fa-3x text-olive mb-4"></i>
+                    <h3 class="text-xl font-playfair text-terracotta mb-2">Makijaż</h3>
+                    <p class="text-gray-700">Okazjonalny, ślubny, permanentny. Podkreślimy Twoje naturalne piękno.</p>
+                    <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-4">Dowiedz się więcej</button>
+                </div>
+                 <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <i class="fas fa-sun fa-3x text-olive mb-4"></i>
+                    <h3 class="text-xl font-playfair text-terracotta mb-2">Depilacja</h3>
+                    <p class="text-gray-700">Wosk, depilacja laserowa. Gładka skóra na dłużej.</p>
+                    <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-4">Dowiedz się więcej</button>
+                </div>
+                 <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <i class="fas fa-eye fa-3x text-olive mb-4"></i>
+                    <h3 class="text-xl font-playfair text-terracotta mb-2">Przedłużanie rzęs</h3>
+                    <p class="text-gray-700">Metodą klasyczną i objętościową. Piękne i długie rzęsy bez tuszu.</p>
+                    <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-4">Dowiedz się więcej</button>
+                </div>
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <i class="fas fa-leaf fa-3x text-olive mb-4"></i>
+                    <h3 class="text-xl font-playfair text-terracotta mb-2">Zabiegi naturalne</h3>
+                    <p class="text-gray-700">Z wykorzystaniem naturalnych kosmetyków i olejków.</p>
+                    <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors mt-4">Dowiedz się więcej</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="onas" class="py-16 bg-cream fade-in">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-playfair text-terracotta mb-4">O Nas</h2>
+                    <p class="mb-4">Gabinet Viola Studio to miejsce stworzone z pasji do piękna i dbałości o detale. Nasz zespół to wykwalifikowani specjaliści, którzy stale podnoszą swoje kwalifikacje, aby oferować Państwu najnowsze i najskuteczniejsze zabiegi.</p>
+                    <p>W naszym gabinecie stawiamy na indywidualne podejście do każdego klienta, tworząc atmosferę relaksu i komfortu. Zapraszamy do skorzystania z naszej oferty i doświadczenia profesjonalnej opieki.</p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1591604029534-a8d453c7539f?w=800&q=80" alt="Wnętrze gabinetu kosmetycznego" class="rounded-lg shadow-md">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section id="opinie" class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-playfair text-center text-terracotta mb-8">Opinie Naszych Klientów</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Profesjonalna obsługa, miła atmosfera i przede wszystkim świetne efekty zabiegów. Polecam z całego serca!" - Anna</p>
+                </div>
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-gray-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Bardzo dobrej jakości usługi, konkurencyjne ceny. Na pewno wrócę!" - Piotr</p>
+                </div>
+                <div class="bg-cream p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                        <i class="fas fa-star text-olive"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Najlepszy gabinet kosmetyczny w Gdańsku. Zawsze wychodzę zadowolona!" - Katarzyna</p>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="https://www.google.com/maps/search/Gabinet%20Viola%20Studio%20Obro%C5%84c%C3%B3w%20Wybrze%C5%BCa%209/7%2C%2080-398%20Gda%C5%84sk%2C%20Polska/reviews" class="text-terracotta hover:text-brown transition-colors">Zobacz nasze opinie na Google</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+     <section id="portfolio" class="py-16 bg-cream fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-playfair text-center text-terracotta mb-8">Przed i Po</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1618335258657-c9858211d745?w=800&q=80" alt="Przed zabiegiem" class="rounded-lg shadow-md">
+                    <p class="text-center mt-2">Przed</p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1591604029534-a8d453c7539f?w=800&q=80" alt="Po zabiegu" class="rounded-lg shadow-md">
+                    <p class="text-center mt-2">Po</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="cennik" class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-playfair text-center text-terracotta mb-8">Cennik</h2>
+             <div class="overflow-x-auto">
+                <table class="min-w-full bg-cream border border-gray-200 shadow-md rounded-lg">
+                    <thead>
+                        <tr class="bg-terracotta text-cream">
+                            <th class="py-3 px-6 text-left">Usługa</th>
+                            <th class="py-3 px-6 text-left">Cena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-4 px-6 border-b">Oczyszczanie twarzy</td>
+                            <td class="py-4 px-6 border-b">120 zł</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 border-b">Manicure hybrydowy</td>
+                            <td class="py-4 px-6 border-b">80 zł</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 border-b">Pedicure</td>
+                            <td class="py-4 px-6 border-b">100 zł</td>
+                        </tr>
+                         <tr>
+                            <td class="py-4 px-6 border-b">Makijaż okolicznościowy</td>
+                            <td class="py-4 px-6 border-b">150 zł</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-16 bg-olive fade-in">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-playfair text-cream mb-4">Zapisz się na wizytę już dziś!</h2>
+            <p class="text-cream mb-8">Skorzystaj z naszej oferty specjalnej i otrzymaj darmową konsultację.</p>
+            <button class="bg-terracotta text-cream py-3 px-8 rounded-full hover:bg-brown transition-colors">Umów się online</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-playfair text-center text-terracotta mb-8">Kontakt</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2316.189959824139!2d18.58242771623627!3d54.40545528025092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46fd731ac5cb9b17%3A0x6984519b35a8254a!2sObro%C5%84c%C3%B3w%20Wybrze%C5%BCa%209%2F7%2C%2080-398%20Gda%C5%84sk%2C%20Poland!5e0!3m2!1sen!2sus!4v1714777246911!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div>
+                    <p class="mb-2"><i class="fas fa-map-marker-alt mr-2"></i> Obrońców Wybrzeża 9/7, 80-398 Gdańsk, Polska</p>
+                    <p class="mb-2"><i class="fas fa-phone mr-2"></i> <a href="tel:+48664561985">+48 664 561 985</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope mr-2"></i> <a href="mailto:kontakt@gabinet-violastudio.pl">kontakt@gabinet-violastudio.pl</a> (przykładowy email)</p>
+                    <p class="mb-2"><i class="fas fa-clock mr-2"></i> Poniedziałek - Piątek: 9:00 - 18:00</p>
+                    <p class="mb-2"><i class="fas fa-clock mr-2"></i> Sobota: 10:00 - 14:00</p>
+                     <p class="mb-2"><i class="fas fa-clock mr-2"></i> Niedziela: Zamknięte</p>
+                    <form class="mt-4">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Imię:</label>
+                            <input type="text" id="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                            <input type="email" id="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Wiadomość:</label>
+                            <textarea id="message" rows="4" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"></textarea>
+                        </div>
+                        <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors">Wyślij wiadomość</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brown py-4 text-cream">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <p>&copy; 2026 Gabinet Viola Studio</p>
+            <div>
+                <a href="#" class="hover:text-olive mx-2"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-olive mx-2"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="#hero" class="hover:text-olive">Do góry <i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+     <!-- Mobile Bottom Bar -->
+    <div id="mobile-bottom-bar">
+        <a href="tel:+48664561985" class="text-terracotta hover:text-brown"><i class="fas fa-phone fa-2x"></i></a>
+        <button class="bg-terracotta text-cream py-2 px-4 rounded-full hover:bg-brown transition-colors">Umów się</button>
+    </div>
+
+    <script>
+        // Fade-in on scroll
+        const faders = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.2,
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(
+            entries,
+            appearOnScroll
+        ) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        //Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
